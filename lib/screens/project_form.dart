@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
 class ProjectFormPage extends StatefulWidget {
@@ -13,7 +13,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
 
   String _projectName = "";
   String _description = "";
-  String _category = "Web Development"; // default
+  String _category = "Web Development";
   String _technologies = "";
   String _projectLink = "";
 
@@ -30,9 +30,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Center(
-          child: Text(
-            'Add Project Form',
-          ),
+          child: Text('Add Project Form'),
         ),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
@@ -44,8 +42,6 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              // === Project Name ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -58,7 +54,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   ),
                   onChanged: (String? value) {
                     setState(() {
-                      _projectName = value!;
+                      _projectName = value ?? "";
                     });
                   },
                   validator: (String? value) {
@@ -69,8 +65,6 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   },
                 ),
               ),
-
-              // === Description ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -84,7 +78,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   ),
                   onChanged: (String? value) {
                     setState(() {
-                      _description = value!;
+                      _description = value ?? "";
                     });
                   },
                   validator: (String? value) {
@@ -95,8 +89,6 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   },
                 ),
               ),
-
-              // === Category ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: DropdownButtonFormField<String>(
@@ -115,13 +107,13 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() {
-                      _category = newValue!;
+                      if (newValue != null) {
+                        _category = newValue;
+                      }
                     });
                   },
                 ),
               ),
-
-              // === Technologies ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -134,18 +126,16 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   ),
                   onChanged: (String? value) {
                     setState(() {
-                      _technologies = value!;
+                      _technologies = value ?? "";
                     });
                   },
                 ),
               ),
-
-              // === Project Link ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "URL Proyek (opsional)",
+                    hintText: "URL Proyek",
                     labelText: "Tautan Proyek",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
@@ -153,21 +143,18 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   ),
                   onChanged: (String? value) {
                     setState(() {
-                      _projectLink = value!;
+                      _projectLink = value ?? "";
                     });
                   },
                 ),
               ),
-                
-              // === Tombol Simpan ===
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
-                    style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.indigo,
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
