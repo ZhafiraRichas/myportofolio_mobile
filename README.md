@@ -5,6 +5,8 @@ NPM : 2506540941
 
 Kelas : PBP C
 
+[![CI](https://github.com/ZhafiraRichas/myportofolio_mobile/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/ZhafiraRichas/myportofolio_mobile/actions/workflows/main.yml)
+
 ## Pertanyaan Reflektif
 ### TUGAS 7
 1. __Jelaskan apa yang dimaksud dengan widget tree pada Flutter dan bagaimana hubungan induk-anak (parent-child) bekerja antar-widget!__
